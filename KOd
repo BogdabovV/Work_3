@@ -1,73 +1,114 @@
-#Создать генератор, который возвращает строки "четное" или "нечетное" для чисел в диапазоне от 0 до n. Использовать функцию-генератор и тернарный оператор.
-def generator(n):
-    for i in range(n + 1):
-        yield "четное" if i % 2 == 0 else "нечетное"
-print("Примеры:")
-for num, parity in enumerate(generator(10), 1):
-    print(f"{num-1}: {parity}")
-print("\nСписок всех результатов:")
-result = list(generator(5))
-print(result)
-# Генератор списка от 1 до 100 с FizzBuzz логикой через вложенные тернарные операторы
-fizzbuzz = [
-    "FizzBuzz" if i % 15 == 0
-    else "Fizz" if i % 3 == 0
-    else "Buzz" if i % 5 == 0
-    else str(i)
-    for i in range(1, 101)
-]
-print("Первые 20 элементов:")
-print(fizzbuzz[:20])
-print("\nПолный список (первые 15 + последние 5):")
-print(fizzbuzz[:15] + fizzbuzz[-5:])
-#Создать генератор, который возвращает только те числа из списка, которые больше 10, а если число меньше или равно 10, то возвращает 0.Использовать выражение-генератор и тернарный оператор.
-# Исходный список
-numbers = [5, 12, 3, 15, 8, 22, 9, 11, 7]
-result = [num if num > 10 else 0 for num in numbers]
+# Задача 1: Генератор четности
+def chet_nechet(n):
+    for x in range(n + 1):
+        if x % 2 == 0:
+            yield "четное"
+        else:
+            yield "нечетное"
+# Проверяем как работает
+gen = chet_nechet(10)
+for i in range(11):
+    print(f"{i}: {next(gen)}")
 
-print("Исходный список:", numbers)
-print("Результат:     ", result)
-#Сгенерировать словарь, где ключами являются числа от 1 до n, а значениями являются строки "even" или "odd" в зависимости от четности числа.Использовать генератор словаря и тернарный оператор.
-def even_odd_dict(n):
-    return {i: "even" if i % 2 == 0 else "odd" for i in range(1, n + 1)}
+print("---")
+
+# Задача 2: FizzBuzz списком
+fizzbuzz_list = []
+for i in range(1, 101):
+    if i % 15 == 0:
+        fizzbuzz_list.append("FizzBuzz")
+    elif i % 3 == 0:
+        fizzbuzz_list.append("Fizz")
+    elif i % 5 == 0:
+        fizzbuzz_list.append("Buzz")
+    else:
+        fizzbuzz_list.append(str(i))
+
+print("FizzBuzz первые 10:", fizzbuzz_list[:10])
+
+# Задача 3: Числа больше 10
+chisla = [5, 12, 3, 15, 8, 22, 9, 11, 7]
+novie_chisla = []
+for num in chisla:
+    if num > 10:
+        novie_chisla.append(num)
+    else:
+        novie_chisla.append(0)
+
+print("Было:", chisla)
+print("Стало:", novie_chisla)
+
+# Задача 4: Словарь четности
+slovar = {}
 n = 10
-result = even_odd_dict(n)
-print(result)
-#Создать генератор, который возвращает длины строк из списка, но если длина строки больше 5, то возвращает 5. Использовать функцию-генератор и тернарный оператор.
-def string_generator(strings):
-    for s in strings:
-        yield len(s) if len(s) > 5 else 5
-strings = ["hello", "world!", "python", "a", "very_long_string", "test"]
-print("Исходные строки:", strings)
-print("Длины (макс. 5):")
-for i, length in enumerate(string_generator(strings), 1):
-    print(f"{i}. '{strings[i-1]}' → {length}")
-#Сгенерировать список, содержащий только числа из заданного списка, которые положительные, а отрицательные заменить на 0. Использовать генератор списка и тернарный оператор.
-numbers = [-5, 12, -3, 15, -8, 22, 9, -11, 7, -2]
-result = [num if num > 0 else 0 for num in numbers]
-print("Исходный список:", numbers)
-print("Результат:       ", result)
-#Создать генератор, который возвращает квадратный корень числа, если число положительное, и 0 для отрицательных.Использовать выражение-генератор и тернарный оператор.
-from math import sqrt
-numbers = [-4, 9, -1, 16, 25, -9, 0, 36, -25, 49]
-result = [sqrt(num) if num > 0 else 0 for num in numbers]
-print("Исходные числа:", numbers)
-print("Квадратные корни: ", result)
-#Сгенерировать список, в котором каждое число из исходного списка возводится в квадрат, если оно четное, и в куб, если нечетное.Использовать генератор списка и тернарный оператор.
-# Исходный список чисел
-numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-result = [num**2 if num % 2 == 0 else num**3 for num in numbers]
-print("Исходные числа:", numbers)
-print("Четные-> Нечетные->:", result)
-#Создать генератор, который возвращает строку "High" если число больше 50, "Medium" если число между 20 и 50 (включительно), и "Low" если число меньше 20.Использовать функцию-генератор и тернарный оператор (возможно, вложенный).
-def category_generator(numbers):
-    for num in numbers:
-        yield ("High" if num > 50
-               else "Medium" if num >= 20
-               else "Low")
-numbers = [10, 25, 45, 60, 15, 80, 30, 5, 55, 20]
-print("Числа:", numbers)
-print("Категории:")
-gen = category_generator(numbers)
-for num, cat in zip(numbers, gen):
-    print(f"{num:3} → {cat}")
+for i in range(1, n + 1):
+    if i % 2 == 0:
+        slovar[i] = "even"
+    else:
+        slovar[i] = "odd"
+
+print("Словарь:", slovar)
+
+# Задача 5: Длины строк
+liiist = ["hello", "world!", "python", "a", "very_long_string", "test"]
+dlini = []
+for s in liiist:
+    if len(s) > 5:
+        dlini.append(5)
+    else:
+        dlini.append(len(s))
+
+print("Строки:", liiist)
+print("Их длины:", dlini)
+
+# Задача 6: Положительные числа
+numbers2 = [-5, 12, -3, 15, -8, 22, 9, -11, 7, -2]
+polo = []
+for num in numbers2:
+    if num > 0:
+        polo.append(num)
+    else:
+        polo.append(0)
+
+print("Отрицательные стали нулями:", polo)
+
+# Задача 7: Квадратные корни
+import math
+
+chisla_korni = [-4, 9, -1, 16, 25, -9, 0, 36, -25, 49]
+korni = []
+for num in chisla_korni:
+    if num > 0:
+        korni.append(math.sqrt(num))
+    else:
+        korni.append(0)
+
+print("Корни:", korni)
+
+# Задача 8: Квадраты и кубы
+number_in_ymn = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ymn = []
+for num in number_in_ymn:
+    if num % 2 == 0:
+        ymn.append(num ** 2)
+    else:
+        ymn.append(num ** 3)
+
+print("Четные в квадрате, нечетные в кубе:", ymn)
+
+
+# Задача 9: High/Medium/Low
+def what_number(list):
+    for num in list:
+        if num > 50:
+            yield "High"
+        elif num >= 20:
+            yield "Medium"
+        else:
+            yield "Low"
+
+
+test_number = [10, 25, 45, 60, 15, 80, 30, 5, 55, 20]
+print("Оценки чисел:")
+for number, ocenka in zip(test_number, what_number(test_number)):
+    print(f"{number} -> {ocenka}")
