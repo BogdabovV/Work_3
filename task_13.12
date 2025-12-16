@@ -1,0 +1,108 @@
+import time
+
+
+sizes = {1: 5, 2: 8, 3: 11, 4: 15, 5: 20}
+width = {1: 3, 2: 5, 3: 7, 4: 9, 5: 11}
+
+MAX_H = 5
+COL_W = 17
+
+def draw_disk(d):
+    if d == 0:
+        text = "|"
+    else:
+        text = "=" * width[d] + f"({sizes[d]}см)"
+    return text.center(COL_W)
+def show_towers(towers):
+    cols = []
+    for t in towers:
+        col = t[:]
+        while len(col) < MAX_H:
+            col.insert(0, 0)
+        cols.append(col)
+    for level in range(MAX_H):
+        line = []
+        for col in cols:
+            d = col[level]
+            line.append(draw_disk(d))
+        print("".join(line))
+    footer = "".join([f"{'(' + str(i) + ')':^{COL_W}}" for i in range(1, 4)])
+    print(footer)
+def top(tower):
+    return tower[0] if tower else None  # верхний диск всегда ПЕРВЫЙ (индекс 0)
+def can_move(towers, from_i, to_i):
+    if not towers[from_i]:
+        return False
+    d_from = top(towers[from_i])
+    d_to = top(towers[to_i])
+    if d_to is None:
+        return True
+    return sizes[d_from] < sizes[d_to]
+def main():
+    towers = [[], [], []]
+
+    print("Диски и размеры:")
+    for d, s in sizes.items():
+        print(f"диск {d} = {s} см")
+
+    print("\nУкажи, на какой башне лежит КАЖДЫЙ диск (1–3). Диски указывай ОТНИЗУ ВВЕРХ (5,4,3,2,1).")
+    for d in range(5, 0, -1):
+        while True:
+            try:
+                pos = int(input(f"На какой башне лежит диск {d} ({sizes[d]} см)? ")) - 1
+                if pos in (0, 1, 2):
+                    towers[pos].insert(0, d)
+                    break
+            except ValueError:
+                pass
+            print("Нужно число 1, 2 или 3.")
+
+    target = int(input("\nНа какую башню собрать все диски (1–3)? ")) - 1
+
+    moves = 0
+    start_time = time.time()
+
+    while True:
+        print()
+        show_towers(towers)
+
+        if len(towers[target]) == 5:
+            total = time.time() - start_time
+            print(f"\n🎉 Победа! Все диски на башне {target + 1}")
+            print(f"Ходов: {moves}")
+            print(f"Время: {total:.2f} сек")
+            break
+
+        print("\nВерхние диски:")
+        for i in range(3):
+            d = top(towers[i])
+            if d is not None:
+                print(f"Башня {i + 1}: диск {d} ({sizes[d]} см)")
+
+        try:
+            from_t = int(input("\nС какой башни берём ВЕРХНИЙ диск (1–3): ")) - 1
+            to_t = int(input("На какую башню кладём (1–3): ")) - 1
+        except ValueError:
+            print("Вводи числа 1–3!")
+            continue
+
+        if from_t not in (0, 1, 2) or to_t not in (0, 1, 2) or from_t == to_t:
+            print("Ошибка! Башни 1-3, разные башни.")
+            continue
+
+        if not towers[from_t]:
+            print("На этой башне нет дисков!")
+            continue
+
+        if not can_move(towers, from_t, to_t):
+            print("❌ Нельзя! Больший диск на меньший!")
+            continue
+
+        disk = towers[from_t].pop(0)
+        towers[to_t].insert(0, disk)
+        moves += 1
+        print(f"✓ Диск {disk} перемещён с башни {from_t + 1} на {to_t + 1}")
+
+
+if __name__ == "__main__":
+    main()
